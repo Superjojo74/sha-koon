@@ -136,33 +136,32 @@
             left: 0;
             right: 0;
             z-index: 1000;
-            padding: 1.2rem clamp(1.5rem, 4vw, 4rem);
+            padding: 1.5rem clamp(1.5rem, 4vw, 4rem);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(26, 26, 26, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            transition: background 0.3s ease;
+            mix-blend-mode: difference;
         }
         .nav-logo {
             font-family: var(--mono);
-            font-size: 0.75rem;
+            font-size: 0.85rem;
             font-weight: 700;
             letter-spacing: 0.3em;
             color: var(--white);
             text-decoration: none;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.5);
         }
         .nav-links { display: flex; gap: 2rem; align-items: center; }
         .nav-links a {
             font-family: var(--mono);
-            font-size: 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 700;
             letter-spacing: 0.15em;
             text-transform: uppercase;
             color: var(--white);
             text-decoration: none;
             position: relative;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.5);
         }
         .nav-links a::after {
             content: '';
@@ -177,16 +176,18 @@
         .nav-links a:hover::after { width: 100%; }
         .nav-cta {
             padding: 0.6rem 1.8rem;
-            border: 1px solid rgba(255,255,255,0.4);
+            border: 1.5px solid rgba(255,255,255,0.6);
             font-family: var(--mono);
-            font-size: 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 700;
             letter-spacing: 0.15em;
             text-transform: uppercase;
             color: var(--white);
             text-decoration: none;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.5);
             transition: background 0.3s ease, border-color 0.3s ease;
         }
-        .nav-cta:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+        .nav-cta:hover { background: rgba(255,255,255,0.15); border-color: var(--white); }
 
         .nav-hamburger {
             display: none;
