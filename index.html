@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAAN RAI SAMUI — 27 Brutalist Luxury Villas in Koh Samui</title>
+    <meta name="description" content="27 brutalist luxury villas with pools in Ban Tai, Koh Samui. From 1-bedroom retreats to 4-bedroom sea-view estates. Restaurant, infinity pool, ocean views.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Space+Mono:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --charcoal: #1A1A1A;
+            --concrete: #2C2C2C;
+            --concrete-mid: #8C8070;
+            --sand: #D4C5B2;
+            --cream: #F5F0EA;
+            --cream-dark: #E8E0D5;
+            --teal: #0F766E;
+            --teal-light: #14B8A6;
+            --teal-dim: rgba(15, 118, 110, 0.08);
+            --white: #FFFFFF;
+            --text: #1A1A1A;
+            --text-muted: #6B6560;
+            --text-light: rgba(255,255,255,0.75);
+            --border: rgba(0,0,0,0.08);
+            --border-dark: rgba(255,255,255,0.1);
+            --heading: 'Cormorant', Georgia, serif;
+            --mono: 'Space Mono', 'Courier New', monospace;
+            --body: 'Montserrat', system-ui, sans-serif;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+            .lenis { scroll-behavior: auto !important; }
+            .marquee-track { animation: none !important; }
+        }
+
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+
+        body {
+            font-family: var(--body);
+            color: var(--text);
+            background: var(--cream);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ===== GRAIN OVERLAY ===== */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 256px 256px;
+        }
+
+        /* ===== CUSTOM CURSOR ===== */
+        .cursor-dot {
+            width: 8px; height: 8px;
+            background: var(--teal);
+            border-radius: 0;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%) rotate(45deg);
+            transition: transform 0.1s ease, background 0.2s ease;
+        }
+        .cursor-ring {
+            width: 40px; height: 40px;
+            border: 1.5px solid var(--teal);
+            border-radius: 0;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+        .cursor-ring.hover {
+            width: 60px; height: 60px;
+            background: rgba(15, 118, 110, 0.06);
+            border-color: var(--teal-light);
+        }
+        @media (max-width: 768px) {
+            .cursor-dot, .cursor-ring { display: none; }
+            body { cursor: auto; }
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4 { font-family: var(--heading); font-weight: 300; line-height: 1.05; }
+        .mono { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; }
+
+        /* ===== LAYOUT ===== */
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 4rem); }
+        .section-pad { padding: clamp(4rem, 10vw, 10rem) 0; }
+
+        /* ===== REVEAL ANIMATIONS ===== */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* Character reveal */
+        .char-reveal .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .char-reveal.visible .char {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem clamp(1.5rem, 4vw, 4rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+        .nav-logo {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            color: var(--white);
+            text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--white);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            padding: 0.6rem 1.8rem;
+            border: 1px solid rgba(255,255,255,0.4);
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .nav-cta:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .nav-hamburger span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--white);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-hamburger { display: flex; }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            background: var(--charcoal);
+        }
+        .hero-video-wrap {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .hero-video-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.55;
+        }
+        .hero-video-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(26,26,26,0.3) 0%, rgba(26,26,26,0.1) 40%, rgba(26,26,26,0.7) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 clamp(1.5rem, 4vw, 4rem) clamp(3rem, 8vw, 6rem);
+            width: 100%;
+        }
+        .hero-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal-light);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .hero-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--teal-light);
+        }
+        .hero-title {
+            font-size: clamp(3rem, 9vw, 9rem);
+            font-weight: 300;
+            color: var(--white);
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            max-width: 1100px;
+        }
+        .hero-title em {
+            font-style: italic;
+            font-weight: 300;
+            color: var(--teal-light);
+        }
+        .hero-subtitle {
+            font-family: var(--body);
+            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+            color: var(--text-light);
+            max-width: 550px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: var(--teal);
+            color: var(--white);
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary:hover { background: var(--teal-light); }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--white);
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+        .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+        .hero-phone {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .hero-phone:hover { color: var(--white); }
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            right: clamp(1.5rem, 4vw, 4rem);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .hero-scroll span {
+            font-family: var(--mono);
+            font-size: 0.55rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            writing-mode: vertical-rl;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 1; transform: scaleY(1); }
+            50% { opacity: 0.3; transform: scaleY(0.6); }
+        }
+
+        /* ===== TRUST BAR / STATS ===== */
+        .trust-bar {
+            background: var(--charcoal);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .trust-bar .container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-left: 1px solid rgba(255,255,255,0.05);
+        }
+        .stat-item {
+            padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem);
+            border-right: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+        .stat-number {
+            font-family: var(--heading);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--concrete-mid);
+        }
+        @media (max-width: 768px) {
+            .trust-bar .container { grid-template-columns: repeat(2, 1fr); }
+            .stat-item:nth-child(1), .stat-item:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.05); }
+        }
+
+        /* ===== VISION SECTION ===== */
+        .vision { background: var(--cream); }
+        .vision-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2rem, 5vw, 6rem);
+            align-items: center;
+        }
+        .vision-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .vision-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--teal);
+        }
+        .vision-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+        .vision-text {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+        .vision-image {
+            position: relative;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+        }
+        .vision-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .vision-image:hover img { transform: scale(1.03); }
+        .vision-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(to top, rgba(26,26,26,0.2), transparent);
+        }
+        .vision-image .img-label {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--white);
+            z-index: 2;
+        }
+        @media (max-width: 768px) {
+            .vision-grid { grid-template-columns: 1fr; }
+            .vision-image { aspect-ratio: 16/10; }
+        }
+
+        /* ===== MARQUEE ===== */
+        .marquee {
+            overflow: hidden;
+            padding: clamp(1.5rem, 3vw, 2.5rem) 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--cream);
+        }
+        .marquee-dark {
+            background: var(--charcoal);
+            border-color: rgba(255,255,255,0.05);
+        }
+        .marquee-track {
+            display: flex;
+            animation: marqueeScroll 30s linear infinite;
+            width: max-content;
+        }
+        .marquee-dark .marquee-item { color: rgba(255,255,255,0.15); }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-item {
+            font-family: var(--heading);
+            font-size: clamp(2rem, 4vw, 4rem);
+            font-weight: 300;
+            color: rgba(26,26,26,0.08);
+            white-space: nowrap;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .marquee-item .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--teal);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* ===== VILLAS / SERVICES BENTO ===== */
+        .villas { background: var(--cream-dark); }
+        .villas-header {
+            text-align: center;
+            margin-bottom: clamp(3rem, 6vw, 5rem);
+        }
+        .villas-header .section-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+        .villas-header h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--charcoal);
+            letter-spacing: -0.02em;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            gap: 2px;
+        }
+        .bento-item {
+            position: relative;
+            overflow: hidden;
+            background: var(--charcoal);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .bento-item.large {
+            grid-column: span 2;
+            min-height: 500px;
+        }
+        .bento-item img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+            opacity: 0.75;
+        }
+        .bento-item:hover img {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+        .bento-content {
+            position: relative;
+            z-index: 2;
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+        }
+        .bento-tag {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--teal-light);
+            margin-bottom: 0.75rem;
+        }
+        .bento-title {
+            font-family: var(--heading);
+            font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+        .bento-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 300;
+            line-height: 1.6;
+            max-width: 400px;
+        }
+        .bento-price {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--teal-light);
+            margin-top: 1rem;
+            letter-spacing: 0.05em;
+        }
+        .bento-arrow {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s ease, background 0.3s ease;
+            z-index: 2;
+        }
+        .bento-item:hover .bento-arrow {
+            border-color: var(--teal-light);
+            background: rgba(15, 118, 110, 0.2);
+        }
+        .bento-arrow svg { width: 16px; height: 16px; stroke: var(--white); }
+
+        @media (max-width: 768px) {
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-item.large { grid-column: span 1; min-height: 350px; }
+            .bento-item { min-height: 300px; }
+        }
+
+        /* ===== PARALLAX QUOTE ===== */
+        .parallax-quote {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--charcoal);
+        }
+        .parallax-quote .parallax-bg {
+            position: absolute;
+            inset: -20%;
+            z-index: 1;
+        }
+        .parallax-quote .parallax-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+        .parallax-quote .quote-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 4vw, 4rem);
+            max-width: 900px;
+        }
+        .parallax-quote blockquote {
+            font-family: var(--heading);
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--white);
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            letter-spacing: -0.01em;
+        }
+        .parallax-quote cite {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--teal-light);
+            font-style: normal;
+        }
+
+        /* ===== RESTAURANT ===== */
+        .restaurant { background: var(--charcoal); color: var(--white); }
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: stretch;
+        }
+        .restaurant-image {
+            position: relative;
+            min-height: 500px;
+            overflow: hidden;
+        }
+        .restaurant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            transition: transform 0.6s ease;
+        }
+        .restaurant-image:hover img { transform: scale(1.03); }
+        .restaurant-content {
+            padding: clamp(3rem, 6vw, 5rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid rgba(255,255,255,0.05);
+        }
+        .restaurant-content .section-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal-light);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .restaurant-content .section-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--teal-light);
+        }
+        .restaurant-content h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+        .restaurant-content p {
+            color: var(--text-light);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .restaurant-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .restaurant-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .restaurant-feature svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--teal-light);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .restaurant-feature span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+        @media (max-width: 768px) {
+            .restaurant-grid { grid-template-columns: 1fr; }
+            .restaurant-image { min-height: 350px; }
+            .restaurant-content { border-left: none; border-top: 1px solid rgba(255,255,255,0.05); }
+            .restaurant-features { grid-template-columns: 1fr; }
+        }
+
+        /* ===== PROCESS ===== */
+        .process { background: var(--cream); }
+        .process-header {
+            text-align: center;
+            margin-bottom: clamp(3rem, 6vw, 5rem);
+        }
+        .process-header .section-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+        .process-header h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--charcoal);
+            letter-spacing: -0.02em;
+        }
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        .process-step {
+            background: var(--white);
+            padding: clamp(2rem, 4vw, 3.5rem);
+            position: relative;
+        }
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--teal);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .process-step:hover::before { transform: scaleX(1); }
+        .step-number {
+            font-family: var(--heading);
+            font-size: clamp(3rem, 5vw, 5rem);
+            font-weight: 300;
+            color: var(--cream-dark);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+        .step-title {
+            font-family: var(--heading);
+            font-size: clamp(1.3rem, 2vw, 1.8rem);
+            font-weight: 400;
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+        }
+        .step-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+        @media (max-width: 768px) {
+            .process-steps { grid-template-columns: 1fr; }
+        }
+
+        /* ===== TEAM ===== */
+        .team { background: var(--cream-dark); }
+        .team-header {
+            text-align: center;
+            margin-bottom: clamp(3rem, 6vw, 5rem);
+        }
+        .team-header .section-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+        .team-header h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--charcoal);
+            letter-spacing: -0.02em;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        .team-card {
+            background: var(--white);
+            overflow: hidden;
+        }
+        .team-card-img {
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            position: relative;
+        }
+        .team-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%);
+            transition: filter 0.4s ease, transform 0.6s ease;
+        }
+        .team-card:hover .team-card-img img {
+            filter: grayscale(0%);
+            transform: scale(1.03);
+        }
+        .team-card-info {
+            padding: 1.5rem;
+        }
+        .team-card-name {
+            font-family: var(--heading);
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--charcoal);
+            margin-bottom: 0.25rem;
+        }
+        .team-card-role {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 0.75rem;
+        }
+        .team-card-bio {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .team-grid { grid-template-columns: 1fr; }
+            .team-card-img { aspect-ratio: 16/10; }
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials { background: var(--charcoal); color: var(--white); }
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: clamp(3rem, 6vw, 5rem);
+        }
+        .testimonials-header .section-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal-light);
+            margin-bottom: 1rem;
+        }
+        .testimonials-header h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--white);
+            letter-spacing: -0.02em;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        .testimonial-card {
+            background: var(--concrete);
+            padding: clamp(2rem, 4vw, 3rem);
+            position: relative;
+        }
+        .testimonial-stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-stars svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--teal-light);
+        }
+        .testimonial-text {
+            font-family: var(--heading);
+            font-size: 1.2rem;
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+        .testimonial-author-name {
+            font-family: var(--body);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--white);
+        }
+        .testimonial-author-title {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.1em;
+            color: var(--concrete-mid);
+        }
+        @media (max-width: 768px) {
+            .testimonials-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===== FAQ ===== */
+        .faq { background: var(--cream); }
+        .faq-header {
+            text-align: center;
+            margin-bottom: clamp(3rem, 6vw, 5rem);
+        }
+        .faq-header .section-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+        .faq-header h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--charcoal);
+            letter-spacing: -0.02em;
+        }
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--heading);
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-weight: 400;
+            color: var(--charcoal);
+        }
+        .faq-question:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+        .faq-icon {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+        }
+        .faq-icon svg { width: 14px; height: 14px; stroke: var(--charcoal); transition: transform 0.3s ease; }
+        .faq-item.active .faq-icon { background: var(--teal); border-color: var(--teal); }
+        .faq-item.active .faq-icon svg { stroke: var(--white); transform: rotate(45deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+        }
+        .faq-item.active .faq-answer { max-height: 300px; }
+        .faq-answer-inner {
+            padding: 0 0 1.5rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* ===== CTA BAND ===== */
+        .cta-band {
+            background: var(--teal);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-band::before {
+            content: 'BAAN RAI';
+            position: absolute;
+            font-family: var(--heading);
+            font-size: clamp(8rem, 20vw, 20rem);
+            font-weight: 300;
+            color: rgba(255,255,255,0.04);
+            right: -2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .cta-band .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding-top: clamp(3rem, 6vw, 5rem);
+            padding-bottom: clamp(3rem, 6vw, 5rem);
+            position: relative;
+            z-index: 2;
+        }
+        .cta-band h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--white);
+            letter-spacing: -0.02em;
+            max-width: 600px;
+        }
+        .cta-band .btn-white {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.2rem 3rem;
+            background: var(--white);
+            color: var(--teal);
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            flex-shrink: 0;
+        }
+        .cta-band .btn-white:hover { background: var(--cream); }
+        @media (max-width: 768px) {
+            .cta-band .container { flex-direction: column; text-align: center; }
+        }
+
+        /* ===== CONTACT ===== */
+        .contact { background: var(--cream-dark); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        .contact-form-wrap {
+            padding: clamp(3rem, 6vw, 5rem);
+            background: var(--white);
+        }
+        .contact-form-wrap .section-label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+        .contact-form-wrap h2 {
+            font-family: var(--heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--charcoal);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+        .contact-form-wrap .form-sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            font-family: var(--body);
+            font-size: 0.9rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.3s ease;
+            -webkit-appearance: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--teal); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        @media (max-width: 768px) { .form-row { grid-template-columns: 1fr; } }
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: var(--charcoal);
+            color: var(--white);
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+            justify-content: center;
+        }
+        .btn-submit:hover { background: var(--teal); }
+        .contact-info {
+            background: var(--charcoal);
+            padding: clamp(3rem, 6vw, 5rem);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .contact-info h3 {
+            font-family: var(--heading);
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+        .info-block { margin-bottom: 2rem; }
+        .info-block .info-label {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--teal-light);
+            margin-bottom: 0.5rem;
+        }
+        .info-block p, .info-block a {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-weight: 300;
+            text-decoration: none;
+            line-height: 1.7;
+        }
+        .info-block a:hover { color: var(--white); }
+        .contact-map {
+            aspect-ratio: 16/9;
+            background: var(--concrete);
+            position: relative;
+            overflow: hidden;
+            margin-top: auto;
+        }
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(80%) contrast(1.1);
+        }
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--charcoal);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: clamp(3rem, 6vw, 5rem) 0 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: clamp(2rem, 4vw, 4rem);
+            margin-bottom: 3rem;
+        }
+        .footer-brand .footer-logo {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+        .footer-col h4 {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--teal-light);
+            margin-bottom: 1.25rem;
+            font-weight: 400;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.6rem; }
+        .footer-col ul a {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 300;
+            transition: color 0.2s ease;
+        }
+        .footer-col ul a:hover { color: var(--white); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-copy {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.1em;
+            color: var(--concrete-mid);
+        }
+        .footer-social { display: flex; gap: 1rem; }
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+        .footer-social a:hover { border-color: var(--teal-light); background: rgba(15, 118, 110, 0.1); }
+        .footer-social a svg { width: 16px; height: 16px; stroke: var(--text-light); }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===== MAGNETIC BUTTON ===== */
+        .magnetic-wrap { display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav role="navigation" aria-label="Main navigation">
+        <a href="#" class="nav-logo">BAAN RAI SAMUI</a>
+        <div class="nav-links">
+            <a href="#vision">Vision</a>
+            <a href="#villas">Villas</a>
+            <a href="#restaurant">Restaurant</a>
+            <a href="#process">Process</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact" class="nav-cta">Enquire Now</a>
+        </div>
+        <button class="nav-hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-video-wrap">
+            <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+                   poster="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80">
+                <source src="https://videos.pexels.com/video-files/3571264/3571264-uhd_2560_1440_30fps.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-content">
+            <div class="hero-label reveal">Ban Tai, Koh Samui, Thailand</div>
+            <h1 class="hero-title char-reveal">
+                Where <em>Concrete</em><br>Meets the Sea
+            </h1>
+            <p class="hero-subtitle reveal reveal-delay-2">
+                27 brutalist luxury villas rising from the tropical landscape of Koh Samui.
+                Raw architecture. Infinite horizons. Your private sanctuary awaits.
+            </p>
+            <div class="hero-actions reveal reveal-delay-3">
+                <div class="magnetic-wrap">
+                    <a href="#villas" class="btn-primary">
+                        Explore Villas
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <a href="#contact" class="btn-secondary">Schedule a Visit</a>
+                <a href="tel:+66000000000" class="hero-phone" aria-label="Call us">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    +66 (0) XX XXX XXXX
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll" aria-hidden="true">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== TRUST BAR ===== -->
+    <section class="trust-bar" aria-label="Key figures">
+        <div class="container">
+            <div class="stat-item reveal">
+                <div class="stat-number" data-count="27">0</div>
+                <div class="stat-label">Luxury Villas</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-1">
+                <div class="stat-number" data-count="6">0</div>
+                <div class="stat-label">Rai of Land</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-2">
+                <div class="stat-number" data-count="4">0</div>
+                <div class="stat-label">Villa Types</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-3">
+                <div class="stat-number" data-count="1">0</div>
+                <div class="stat-label">Oceanfront Restaurant</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VISION ===== -->
+    <section class="vision section-pad" id="vision">
+        <div class="container">
+            <div class="vision-grid">
+                <div class="vision-text-wrap">
+                    <div class="vision-label reveal">The Vision</div>
+                    <h2 class="vision-title reveal reveal-delay-1">Brutalist Beauty<br>in Paradise</h2>
+                    <p class="vision-text reveal reveal-delay-2">
+                        On six rai of pristine Thai land in Ban Tai, a new kind of living is taking shape.
+                        Baan Rai Samui is where the honesty of raw concrete meets the serenity of the Gulf of Thailand.
+                    </p>
+                    <p class="vision-text reveal reveal-delay-3">
+                        Each villa is a statement of architectural integrity: exposed materials, bold volumes,
+                        and uncompromising design that frames the ocean, the jungle, and the sky.
+                        This is not another tropical resort. This is a brutalist sanctuary for those
+                        who understand that true luxury lies in authenticity.
+                    </p>
+                    <p class="vision-text reveal reveal-delay-4">
+                        From intimate one-bedroom retreats to commanding four-bedroom estates,
+                        every residence comes with its own private pool and a connection to the landscape
+                        that only honest architecture can deliver.
+                    </p>
+                </div>
+                <div class="vision-image reveal reveal-delay-2">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+                         alt="Brutalist luxury villa with clean concrete lines and tropical surroundings"
+                         loading="lazy">
+                    <span class="img-label">Ban Tai, Koh Samui</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span class="marquee-item">Brutalist Luxury <span class="dot"></span></span>
+            <span class="marquee-item">Private Pools <span class="dot"></span></span>
+            <span class="marquee-item">Ocean Views <span class="dot"></span></span>
+            <span class="marquee-item">Ban Tai <span class="dot"></span></span>
+            <span class="marquee-item">Koh Samui <span class="dot"></span></span>
+            <span class="marquee-item">Raw Concrete <span class="dot"></span></span>
+            <span class="marquee-item">27 Villas <span class="dot"></span></span>
+            <span class="marquee-item">Infinity Restaurant <span class="dot"></span></span>
+            <span class="marquee-item">Brutalist Luxury <span class="dot"></span></span>
+            <span class="marquee-item">Private Pools <span class="dot"></span></span>
+            <span class="marquee-item">Ocean Views <span class="dot"></span></span>
+            <span class="marquee-item">Ban Tai <span class="dot"></span></span>
+            <span class="marquee-item">Koh Samui <span class="dot"></span></span>
+            <span class="marquee-item">Raw Concrete <span class="dot"></span></span>
+            <span class="marquee-item">27 Villas <span class="dot"></span></span>
+            <span class="marquee-item">Infinity Restaurant <span class="dot"></span></span>
+        </div>
+    </div>
+
+    <!-- ===== VILLAS BENTO GRID ===== -->
+    <section class="villas section-pad" id="villas">
+        <div class="container">
+            <div class="villas-header">
+                <div class="section-label reveal">The Collection</div>
+                <h2 class="reveal reveal-delay-1">Four Ways to Live</h2>
+            </div>
+        </div>
+        <div class="bento-grid">
+            <!-- 1 Bedroom -->
+            <div class="bento-item reveal">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80"
+                     alt="One bedroom brutalist villa with private pool" loading="lazy">
+                <div class="bento-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+                <div class="bento-content">
+                    <div class="bento-tag">1 Bedroom + Pool</div>
+                    <h3 class="bento-title">The Retreat</h3>
+                    <p class="bento-desc">A private concrete cocoon. Plunge pool, open-air bathroom, and floor-to-ceiling glass framing tropical greenery.</p>
+                    <div class="bento-price">From $185,000 USD</div>
+                </div>
+            </div>
+
+            <!-- 3 Bedroom Sea View — Large -->
+            <div class="bento-item large reveal reveal-delay-1">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80"
+                     alt="Three bedroom luxury villa with infinity pool and sea view" loading="lazy">
+                <div class="bento-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+                <div class="bento-content">
+                    <div class="bento-tag">3 Bedrooms + Pool + Sea View</div>
+                    <h3 class="bento-title">The Horizon</h3>
+                    <p class="bento-desc">Commanding sea views from every room. Infinity pool dissolving into the Gulf of Thailand. Triple-height living space in raw, board-formed concrete. The centrepiece of Baan Rai.</p>
+                    <div class="bento-price">From $485,000 USD</div>
+                </div>
+            </div>
+
+            <!-- 3 Bedroom Garden — Large -->
+            <div class="bento-item large reveal">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80"
+                     alt="Three bedroom garden villa with pool" loading="lazy">
+                <div class="bento-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+                <div class="bento-content">
+                    <div class="bento-tag">3 Bedrooms + Pool</div>
+                    <h3 class="bento-title">The Garden</h3>
+                    <p class="bento-desc">Wrapped in lush tropical landscaping. Private lap pool, courtyard dining, and brutalist volumes softened by nature. A serene family home.</p>
+                    <div class="bento-price">From $385,000 USD</div>
+                </div>
+            </div>
+
+            <!-- 4 Bedroom -->
+            <div class="bento-item reveal reveal-delay-1">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+                     alt="Four bedroom estate villa" loading="lazy">
+                <div class="bento-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+                <div class="bento-content">
+                    <div class="bento-tag">4 Bedrooms + Pool + Estate</div>
+                    <h3 class="bento-title">The Estate</h3>
+                    <p class="bento-desc">The crown jewel. Four bedrooms, rooftop terrace, 15-metre pool, and panoramic views. Monolithic concrete meets tropical grandeur.</p>
+                    <div class="bento-price">From $695,000 USD</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PARALLAX QUOTE ===== -->
+    <section class="parallax-quote">
+        <div class="parallax-bg">
+            <img src="https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?w=1920&q=80"
+                 alt="Koh Samui coastline" loading="lazy">
+        </div>
+        <div class="quote-content reveal">
+            <blockquote>"Architecture should speak of its time and place, but yearn for timelessness."</blockquote>
+            <cite>Frank Gehry</cite>
+        </div>
+    </section>
+
+    <!-- ===== RESTAURANT ===== -->
+    <section class="restaurant" id="restaurant">
+        <div class="restaurant-grid">
+            <div class="restaurant-image reveal">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&q=80"
+                     alt="Oceanfront restaurant with infinity pool at Baan Rai Samui" loading="lazy">
+            </div>
+            <div class="restaurant-content">
+                <div class="section-label reveal">The Restaurant</div>
+                <h2 class="reveal reveal-delay-1">Concrete &amp; Coral</h2>
+                <p class="reveal reveal-delay-2">
+                    Perched above the infinity pool, our oceanfront restaurant is where raw concrete
+                    architecture frames the most spectacular sunsets on Koh Samui. Thai-fusion cuisine,
+                    curated cocktails, and an atmosphere that dissolves the boundary between indoor and ocean.
+                </p>
+                <p class="reveal reveal-delay-3">
+                    Open to residents and guests alike, this is the social heart of Baan Rai Samui
+                    — a place to gather, to celebrate, and to watch the Gulf of Thailand
+                    paint the sky every evening.
+                </p>
+                <div class="restaurant-features reveal reveal-delay-4">
+                    <div class="restaurant-feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                        <span>Infinity Pool</span>
+                    </div>
+                    <div class="restaurant-feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        <span>Panoramic Sea View</span>
+                    </div>
+                    <div class="restaurant-feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>
+                        <span>Thai-Fusion Cuisine</span>
+                    </div>
+                    <div class="restaurant-feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                        <span>Private Events</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MARQUEE DARK ===== -->
+    <div class="marquee marquee-dark" aria-hidden="true">
+        <div class="marquee-track" style="animation-direction: reverse;">
+            <span class="marquee-item">Invest in Paradise <span class="dot"></span></span>
+            <span class="marquee-item">Freehold Available <span class="dot"></span></span>
+            <span class="marquee-item">Rental Income <span class="dot"></span></span>
+            <span class="marquee-item">2026 Completion <span class="dot"></span></span>
+            <span class="marquee-item">Foreign Ownership <span class="dot"></span></span>
+            <span class="marquee-item">Turnkey Delivery <span class="dot"></span></span>
+            <span class="marquee-item">Invest in Paradise <span class="dot"></span></span>
+            <span class="marquee-item">Freehold Available <span class="dot"></span></span>
+            <span class="marquee-item">Rental Income <span class="dot"></span></span>
+            <span class="marquee-item">2026 Completion <span class="dot"></span></span>
+            <span class="marquee-item">Foreign Ownership <span class="dot"></span></span>
+            <span class="marquee-item">Turnkey Delivery <span class="dot"></span></span>
+        </div>
+    </div>
+
+    <!-- ===== PROCESS ===== -->
+    <section class="process section-pad" id="process">
+        <div class="container">
+            <div class="process-header">
+                <div class="section-label reveal">How It Works</div>
+                <h2 class="reveal reveal-delay-1">Three Steps to<br>Your Samui Home</h2>
+            </div>
+            <div class="process-steps">
+                <div class="process-step reveal">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Discover</h3>
+                    <p class="step-desc">Schedule a private viewing of Baan Rai Samui. Walk the land, feel the ocean breeze, and explore our show villa. We'll guide you through every floor plan and finish option.</p>
+                </div>
+                <div class="process-step reveal reveal-delay-1">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">Choose</h3>
+                    <p class="step-desc">Select your villa type, your plot, and your customizations. Our architectural team works with you to personalize finishes, layouts, and outdoor spaces to match your vision.</p>
+                </div>
+                <div class="process-step reveal reveal-delay-2">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Own</h3>
+                    <p class="step-desc">Secure your property with a structured payment plan. Our legal team handles all documentation, foreign ownership structures, and registration. Move-in ready or join our rental programme.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TEAM ===== -->
+    <section class="team section-pad" id="team">
+        <div class="container">
+            <div class="team-header">
+                <div class="section-label reveal">The People</div>
+                <h2 class="reveal reveal-delay-1">Behind the Vision</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-card reveal">
+                    <div class="team-card-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"
+                             alt="Portrait of the lead architect" loading="lazy">
+                    </div>
+                    <div class="team-card-info">
+                        <h3 class="team-card-name">The Developer</h3>
+                        <div class="team-card-role">Founder &amp; Visionary</div>
+                        <p class="team-card-bio">With a passion for brutalist architecture and a deep love for Koh Samui, the vision for Baan Rai was born from a desire to create homes that honour both material and landscape.</p>
+                    </div>
+                </div>
+                <div class="team-card reveal reveal-delay-1">
+                    <div class="team-card-img">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80"
+                             alt="Portrait of the architect" loading="lazy">
+                    </div>
+                    <div class="team-card-info">
+                        <h3 class="team-card-name">The Architect</h3>
+                        <div class="team-card-role">Lead Architect</div>
+                        <p class="team-card-bio">Trained in Tokyo and Bangkok, bringing two decades of experience in tropical brutalist design. Every villa is sculpted to breathe with the island's climate.</p>
+                    </div>
+                </div>
+                <div class="team-card reveal reveal-delay-2">
+                    <div class="team-card-img">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80"
+                             alt="Portrait of the project manager" loading="lazy">
+                    </div>
+                    <div class="team-card-info">
+                        <h3 class="team-card-name">The Concierge</h3>
+                        <div class="team-card-role">Client Relations</div>
+                        <p class="team-card-bio">Your single point of contact from first enquiry to key handover. Fluent in English, Thai, and French. She ensures every detail of your journey is seamless.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials section-pad" id="testimonials">
+        <div class="container">
+            <div class="testimonials-header">
+                <div class="section-label reveal">What Buyers Say</div>
+                <h2 class="reveal reveal-delay-1">Early Investors Speak</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="testimonial-text">"I've seen dozens of developments across Southeast Asia. Baan Rai is the first that feels like real architecture, not a resort copy-paste. The concrete work is museum-quality."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MK</div>
+                        <div>
+                            <div class="testimonial-author-name">Marcus K.</div>
+                            <div class="testimonial-author-title">Investor, Hong Kong</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-1">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="testimonial-text">"We bought the Horizon for our family. The sea view from the infinity pool is unlike anything we've experienced. And the team made the entire purchase process completely stress-free."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SL</div>
+                        <div>
+                            <div class="testimonial-author-name">Sophie &amp; Laurent D.</div>
+                            <div class="testimonial-author-title">Buyers, Paris</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-2">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="testimonial-text">"I purchased two units as investment properties. The rental projections are outstanding — Koh Samui's tourism market is booming, and brutalist design attracts a premium clientele."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JW</div>
+                        <div>
+                            <div class="testimonial-author-name">James W.</div>
+                            <div class="testimonial-author-title">Property Investor, Singapore</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq section-pad" id="faq">
+        <div class="container">
+            <div class="faq-header">
+                <div class="section-label reveal">Questions</div>
+                <h2 class="reveal reveal-delay-1">Frequently Asked</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Can foreigners own property in Thailand?</span>
+                        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">Yes. Foreigners can own condominium units freehold (up to 49% of total units) and villas through secure leasehold structures (30+30+30 years) or through a Thai company structure. Our legal team will guide you through the best ownership option for your situation.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-1">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What is the expected completion date?</span>
+                        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">Phase 1 (12 villas) is scheduled for completion in Q4 2026. Phase 2 (15 villas + restaurant) is projected for Q3 2027. Early buyers in Phase 1 benefit from pre-construction pricing and priority plot selection.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-2">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Is there a rental management programme?</span>
+                        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">Yes. We offer a fully managed rental programme with projected yields of 6-8% annually. Our management team handles bookings, housekeeping, maintenance, and guest services. You can use your villa whenever you wish with blackout date flexibility.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What is the payment structure?</span>
+                        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">We offer a structured payment plan: 30% deposit to reserve, 30% during construction milestones, and 40% upon completion and handover. Bank financing options are available for qualified buyers. All payments are held in an escrow account.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-1">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How far is Ban Tai from the airport?</span>
+                        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">Ban Tai is located approximately 15 minutes from Koh Samui International Airport (USM). The area offers excellent infrastructure with international schools, hospitals, shopping, and some of the island's best beaches and restaurants nearby.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-2">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Can I customize my villa?</span>
+                        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">Absolutely. While the brutalist architectural language remains consistent across all villas, buyers can customize interior finishes, kitchen specifications, bathroom fixtures, pool dimensions, and landscaping. Our design team will work with you to create your perfect home.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA BAND ===== -->
+    <section class="cta-band">
+        <div class="container">
+            <h2 class="reveal">Your Brutalist<br>Sanctuary Awaits</h2>
+            <div class="magnetic-wrap reveal reveal-delay-1">
+                <a href="#contact" class="btn-white">
+                    Reserve Your Villa
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+        <div class="contact-grid">
+            <div class="contact-form-wrap">
+                <div class="section-label reveal">Get in Touch</div>
+                <h2 class="reveal reveal-delay-1">Begin Your Journey</h2>
+                <p class="form-sub reveal reveal-delay-2">Complete the form below and our team will respond within 24 hours with a personalized villa selection.</p>
+                <form class="reveal reveal-delay-3" onsubmit="event.preventDefault(); alert('Thank you for your enquiry. Our team will contact you within 24 hours.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required placeholder="Your first name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" required placeholder="Your last name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+66 (0) XX XXX XXXX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="villaType">Villa Interest</label>
+                        <select id="villaType" name="villaType">
+                            <option value="">Select a villa type</option>
+                            <option value="retreat">The Retreat — 1 Bedroom</option>
+                            <option value="garden">The Garden — 3 Bedrooms</option>
+                            <option value="horizon">The Horizon — 3 Bedrooms Sea View</option>
+                            <option value="estate">The Estate — 4 Bedrooms</option>
+                            <option value="multiple">Multiple Units (Investment)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your ideal Samui home..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit magnetic-wrap">
+                        Send Enquiry
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <div>
+                    <h3 class="reveal">Baan Rai Samui</h3>
+                    <div class="info-block reveal reveal-delay-1">
+                        <div class="info-label">Location</div>
+                        <p>Ban Tai, Koh Samui<br>Surat Thani 84140<br>Thailand</p>
+                    </div>
+                    <div class="info-block reveal reveal-delay-2">
+                        <div class="info-label">Phone</div>
+                        <a href="tel:+66000000000">+66 (0) XX XXX XXXX</a>
+                    </div>
+                    <div class="info-block reveal reveal-delay-3">
+                        <div class="info-label">Email</div>
+                        <a href="mailto:info@baanraisamui.com">info@baanraisamui.com</a>
+                    </div>
+                    <div class="info-block reveal reveal-delay-4">
+                        <div class="info-label">Sales Office</div>
+                        <p>Open daily 9:00 — 18:00<br>Private viewings by appointment</p>
+                    </div>
+                </div>
+                <div class="contact-map reveal">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15872.36!2d100.037!3d9.513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3054ff63a1c6bd29%3A0x4027ae7e63b4e01c!2sBan+Tai%2C+Ko+Samui+District%2C+Surat+Thani%2C+Thailand!5e0!3m2!1sen!2s!4v1"
+                            allowfullscreen loading="lazy" title="Baan Rai Samui location on Google Maps"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">BAAN RAI SAMUI</div>
+                    <p>27 brutalist luxury villas in Ban Tai, Koh Samui. Where raw architecture meets the tropical sea. Your sanctuary awaits.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#vision">The Vision</a></li>
+                        <li><a href="#villas">Villas</a></li>
+                        <li><a href="#restaurant">Restaurant</a></li>
+                        <li><a href="#process">Process</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#team">The Team</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Sale</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copy">&copy; 2026 Baan Rai Samui. All rights reserved.</span>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="#" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        'use strict';
+
+        // ===== LENIS SMOOTH SCROLL =====
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            smoothWheel: true,
+        });
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // ===== CUSTOM CURSOR =====
+        const dot = document.querySelector('.cursor-dot');
+        const ring = document.querySelector('.cursor-ring');
+        if (dot && ring) {
+            let mx = 0, my = 0, cx = 0, cy = 0;
+            document.addEventListener('mousemove', (e) => {
+                mx = e.clientX; my = e.clientY;
+                dot.style.left = mx + 'px';
+                dot.style.top = my + 'px';
+            });
+            function animateCursor() {
+                cx += (mx - cx) * 0.15;
+                cy += (my - cy) * 0.15;
+                ring.style.left = cx + 'px';
+                ring.style.top = cy + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            document.querySelectorAll('a, button, .bento-item, .team-card, input, select, textarea').forEach(el => {
+                el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+                el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+            });
+        }
+
+        // ===== REVEAL ON SCROLL =====
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ===== CHAR REVEAL (HERO TITLE) =====
+        document.querySelectorAll('.char-reveal').forEach(el => {
+            const html = el.innerHTML;
+            let charIndex = 0;
+            const newHtml = html.replace(/(<[^>]+>)|([^<\s])/g, (match, tag, char) => {
+                if (tag) return tag;
+                charIndex++;
+                return '<span class="char" style="transition-delay:' + (charIndex * 0.03) + 's">' + char + '</span>';
+            });
+            el.innerHTML = newHtml;
+
+            const charObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        charObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            charObserver.observe(el);
+        });
+
+        // ===== COUNTER ANIMATION =====
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count);
+                    const duration = 2000;
+                    const start = performance.now();
+                    function update(now) {
+                        const elapsed = now - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 4);
+                        el.textContent = Math.round(eased * target);
+                        if (progress < 1) requestAnimationFrame(update);
+                    }
+                    requestAnimationFrame(update);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+        // ===== PARALLAX =====
+        const parallaxBgs = document.querySelectorAll('.parallax-bg');
+        const visionImg = document.querySelector('.vision-image img');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            parallaxBgs.forEach(bg => {
+                const rect = bg.parentElement.getBoundingClientRect();
+                const speed = 0.3;
+                const yPos = (rect.top * speed);
+                bg.style.transform = 'translateY(' + yPos + 'px)';
+            });
+            if (visionImg) {
+                const rect = visionImg.closest('.vision-image').getBoundingClientRect();
+                const speed = 0.08;
+                const yPos = rect.top * speed;
+                visionImg.style.transform = 'translateY(' + yPos + 'px) scale(1.1)';
+            }
+        }, { passive: true });
+
+        // ===== FAQ ACCORDION =====
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item.active').forEach(el => {
+                    el.classList.remove('active');
+                    el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                });
+                if (!isActive) {
+                    item.classList.add('active');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // ===== MAGNETIC BUTTONS =====
+        document.querySelectorAll('.magnetic-wrap').forEach(wrap => {
+            const btn = wrap.querySelector('a, button') || wrap;
+            wrap.addEventListener('mousemove', (e) => {
+                const rect = wrap.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = 'translate(' + (x * 0.2) + 'px, ' + (y * 0.2) + 'px)';
+            });
+            wrap.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+                btn.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                setTimeout(() => { btn.style.transition = ''; }, 400);
+            });
+        });
+
+        // ===== SMOOTH SCROLL ANCHORS =====
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', (e) => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    lenis.scrollTo(target, { offset: -80 });
+                }
+            });
+        });
+
+        // ===== NAV HAMBURGER (MOBILE) =====
+        const hamburger = document.querySelector('.nav-hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                const isOpen = navLinks.style.display === 'flex';
+                navLinks.style.display = isOpen ? 'none' : 'flex';
+                navLinks.style.position = 'fixed';
+                navLinks.style.top = '0';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.bottom = '0';
+                navLinks.style.background = 'rgba(26,26,26,0.95)';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.justifyContent = 'center';
+                navLinks.style.alignItems = 'center';
+                navLinks.style.gap = '2rem';
+                navLinks.style.zIndex = '999';
+                if (isOpen) {
+                    navLinks.removeAttribute('style');
+                }
+            });
+            navLinks.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        navLinks.removeAttribute('style');
+                    }
+                });
+            });
+        }
+    })();
+    </script>
+</body>
+</html>
